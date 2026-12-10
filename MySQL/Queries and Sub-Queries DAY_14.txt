@@ -1,0 +1,253 @@
+Queries and Sub-Queries 
+======================
+what is sub-query
+====================
+A subquery is a query inside another query. It is written inside parenthesis() and its result is used by outer query.
+
+it is also called as 
+inner query
+nested query
+inner select
+
+general syntax
+=========================
+select column-list
+from table
+where column operator(select column from table where condition)
+
+purpose of subquery
+=============================
+to break down complex problems into smaller queries 
+to use the result of one query input to another query
+to avoid multiple steps(write in a single query instead of temp tables)
+
+types of sub-queries
+================================
+1)single row sub-query
+2)multi row sub-query
+3)nested subquery
+4)corelated subquery
+5)Exists/Not Exists subquery
+
+
+
+1)single row sub-query
+-------------------------------------------------
+single row subqueries returns exactly one row and one column. they use comparision operators like =,>,<,<=,>=,!=
+
+characteristics
+---------------------
+
+returns only one value
+can use single value comparision operators
+if subquery returns no rows or multiple rows, it cause an error.
+syntax:
+---------------------------
+select column
+from table
+where column operator(select column from table where condition)
+
+
+2)multi row sub-query
+---------------------------------------------------------------
+a) IN
+a multirow subquery returns more than one row. the IN operator is used when you want to compare a value with multiple values returned by sub query.
+
+
+characteristics
+----------------------------------
+returns multiple rows
+uses the IN operator
+checks weather a value exists in the list returned by subquery
+equivalent to multiple OR conditions
+most commonly used for matching values
+
+syntax
+--------------------------------
+select column
+from table
+where column IN (select column from table where condition);
+
+
+b) Muti-row subquery (any/some)
+-------------------------------------------------------------
+
+multi row subqueries returns multiple rows when using any or some (they are synonymous) the condition is true if it matches at least one value returned by sub query
+
+
+characteristics
+------------------------------------
+returns multiple values
+ANY and SOME are interchangeable
+condition is true if any of the values satisfy the condition
+often used with IN,>ANY,<ANY,=ANY,....etc
+
+
+syntax
+-------------------------------------------
+
+select column 
+from table 
+	where column operator ANY/SOME (
+			select column from table where condition)
+
+
+c)multi row subquery (ALL)
+--------------------------------------------------
+
+the ALL operator means the condition must be true for all values returned by the subquery
+
+characteristics
+----------------------------------------
+condition must be true for all values in the subquery result
+often used with >ALL,>ALL,=ALL,<ALL
+>ALL means greater than the maximum value
+<ALL means less than the minimum value
+
+syntax
+------------------------
+select column
+from table
+	where column operator ALL(
+			select columns from table where condition);
+
+
+3)Nested subqueries
+---------------------------------
+nested subqueries are subqueries within subqueries. they can be multiple levels and are executed from the innermost to the outer most
+
+characteristics
+-------------------------------------------
+multiple levels of nesting 
+inner queries execute first
+can combine different types of sub queries 
+useful for complex conditions 
+
+syntax:
+-----------------------------------------
+select column_list
+	from table
+where column=(select column from table
+				where column =(select column from table
+								where condition));
+
+
+
+4)corelated subqueries:
+------------------------------------------------
+corelated subqueries are subqueries that reference columns from the outer query. unlike regular subqueries that execute once. corelated subqueries execute once for each row processed by the outer query.
+
+
+characteristics
+--------------------------------------------
+reference columns from the outer query
+executes multiple times(once per outer row)
+cannot be executed independently
+often used with EXISTS, NOT EXISTS
+generally slower than non-corelated subqueries
+
+syntax:
+--------------------------------------------------------------------
+select column
+from table1 outer_alias
+			where condition(select column
+					from table 2 inner_alias
+						where inner_alias.column=outer_alias.column);
+
+
+
+5)Exists/Not Exists subquery
+-----------------------------------------------
+
+exists is used to test weather a subquery returns any row. if returns true if the subquery returns at least one row. FALSE other wise
+
+not exists returns true if  the subquery returns no rows FALSE otherwise 
+
+
+characteristics
+---------------------------------
+
+returns TRUE/FALSE (boolean result)
+more efficient than IN for large datasets
+often used with corelated subqueries 
+stops execution as soon as first match is found
+select clause in EXISTS doesn't matter
+
+
+
+syntax
+----------------------------------------------
+select columns
+from table1
+where exists(select from table2 where condition);
+
+
+select columns
+from table1
+where not exists(select from table2 where condition);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
