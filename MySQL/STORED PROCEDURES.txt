@@ -1,0 +1,18 @@
+STORED PROCEDURES 
+=====================
+A  stored procedure is a named pre-compiled collection of one or more SQL statements that is stored inside the database and can be executed (called) whenever required.
+instead of sending long block if SQL from and applications every time. the application simplify calls the procedure by name.
+
+creating stored procedure:
+----------------------------------
+syntax:
+
+DELIMITER //
+CREATE PROCEDURE PROCEDURE_NAME(
+[IN|OUT|INOUT] PARAMETER_NAME DATA_TYPE..............
+)
+BEGIN
+--- SQL STATEMENTS/LOGICS
+-- DECLARATION, CONDITION, LOOPS,.. ETC
+END //
+DELIMETER;

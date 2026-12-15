@@ -1,0 +1,93 @@
+Transaction Control Language(TCL)
+=====================
+what is transaction?
+=====================
+the process of combining all related operations in to a single unit and executing
+them according to the file "either all operations should be succussed or none" is called
+Transaction Management.
+
+"Either all or none"
+
+example
+
+consider a money process between two accounts
+1. debit amount from sender's account.
+2.credit amount into the receiver's account
+
+both operations should be executed in a single transactions
+
+
+there are 2 types of Transactions such as 
+1)Local Transaction
+-----------------------------
+In Local Transaction, all operations of a transactions are executed on the same data base
+
+example:
+-------------
+funds transfer from one account to another account where both accounts belongs to the
+same bank
+
+2)Global Transaction
+----------------------------
+In Global Transaction, all operations of a transactions are executed on different data base
+
+example:
+------------------
+funds transfer from one account to another account where both accounts belongs to different banks
+
+
+*** Acid Properties ***
+================================
+A-->ATOMICITY: All or nothing
+C-->CONSISTENCY: the database remains in a valid state
+I-->ISOLATION: transactions do not interface with each other
+D-->DURABILITY: committed changes are permanent
+
+TCL Commands
+===============
+COMMIT
+REVOKE 
+SAVEPOINT
+
+
+VIEWS:
+====================
+A view is a virtual table in MySQL, built from the result of stored SELECT statement. 
+It looks and behaves like a regular table when you query it. you can select from it, 
+filter it, and join it, but it doesn't store any data by its own.
+
+syntax
+-----------------
+create view view_name as 
+select colomn1,column2,.........
+from table_name
+where conditions;
+
+** difference between tables and views
+TABLE(>): physically store the data
+Views(>>): virtual table based on a query
+
+> can store records directly
+>>usually doesn't store separate records
+
+>created using CREATE TABLE
+>>created using CREATE VIEW
+
+>can contain all table data
+>>can show selected rows/columns 
+
+>used for permanent data storage
+>>mainly used for abstraction, security, and reusable queries
+
+
+Altering Views:
+-------------------------
+
+alter view view_name as
+select new_columns
+from new_tables
+where new_condtions;
+
+Dropping  views:
+--------------------------
+drop view view_name

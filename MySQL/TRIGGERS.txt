@@ -1,0 +1,18 @@
+TRIGGERS:
+==================
+A trigger is  a special type of stored program that automatically executes in a response to a specific event-- INSERT,UPDATE,DELETE occurring on a specified table. unlike a stored procedure, a trigger is never called directly.
+the database engine invoked it automatically when the triggering events happens.
+
+syntax:
+---------------------------
+DELIMITER // 
+CREATE TRIGGER TRIGGER_NAME
+{BEFORE|AFTER}{INSERT|UPDATE|DELETE}
+ON TABLE_NAME
+FOR EACH ROW
+BEGIN
+    -- TRIGGER LOGIC
+    -- USE NEW.COLUMN FOR INSERTED/UPDATED VALUES
+    -- USE OLD.COLUMN FOR DELETED/[PREVOIOUS VALUES
+END //
+DELIMITER ;

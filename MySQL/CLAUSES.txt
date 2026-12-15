@@ -1,0 +1,63 @@
+CLAUSES
+---------------------------------------------------------------------
+CLAUSES ARE USED TO CONTROL HOW DATA IS SELECTED, FILTERED, GROUPED, SORTED OR MODIFIED IN SQL QUERIES
+ THEY MAKE SQL STATEMENTS MORE MEANINGFUL AND POWERFUL 
+
+THINK OF CLAUSES LIKE INSTRUCTIONS GIVEN TO THE DATA BASE
+--------------------------------------------------------------------
+WHERE CLAUSE:
+---------------------------------------------------------------------
+FILTER RECORD BASED ON A SPECIFIED CONDTION WHERE CLAUSE CAN BE USED AS COMPARISION OPERATOR, LOGICAL  OPERATORS AND ...... ETC OPERATORS
+
+
+SYNTAX:
+
+SELECT CLOUMN1,COLUMN2 FROM TABEL WHERE CONDITION;
+
+
+---------------------------------------------------------------------------
+GROUPBY CLAUSE:
+----------------------------------------------------------------------------
+ THE GROPUBY CLAUSE IS USED TO GROUP ROWS HAVING THE SAME VALUES IN ONE OR MORE CLOUMNS. IT IS COMMONLY USED WITH AGGREGATE FUNCTION SUCH AS SUM(),MAX(),MIN(),COUNT(),AVG().
+
+SYNTAX:
+SELECT COLUMN_NAME AGGREGATE_FUNCTION(COLUMN_NAME )
+FROM TABLE_NAME
+GROUP BY COLUMN_NAME;
+
+
+----------------------------------------------------------------------
+HAVING CLAUSE:
+----------------------------------------------------------------------
+THE HAVING CLAUSE IS USED TO FILTER GROUPED RECORDS AFTER GROUP BY CLAUSE. IT IS SIMILAR TO WHERE BUT IT WORKS ON GROUPED INSTEAD OF INDIVIDUAL ROWS
+
+SYNTAX:
+SELECT COLUMN_NAME AGGREGATE_FUNCTION(COLUMN_NAME )
+FROM TABLE_NAME
+GROUP BY COLUMN_NAME
+HAVING CONDITION;
+
+
+
+
+
+--------------------------------------------------------------------
+ORDER BY CLAUSE :
+-----------------------------------------------------------------
+THE ORDER BY CLAUSE IS USED TO SORT THE RESULT SET IN ASCENDING ORDER OR DESCENDING ORDER
+ASC----> ASCENDING ORDER
+DESC-----> DESCENDING ORDER
+
+
+SYNATX:
+
+SELECT CLOUMN_NAME
+FROM TABLE_NAME
+ORDER BY COLUMN_NAME ASC;
+
+
+
+
+
+
+

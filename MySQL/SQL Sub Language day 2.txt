@@ -1,0 +1,31 @@
+SQL Sub Language
+_______________________
+
+
+This is the language which is used to communicate with the Relational Data Base Management System
+
+There are 5 types of command in SQL
+
+1)DATA DEFINITION LANGUAGE(DDL)
+2)DATA MANIPULATION LANGUAGE(DML)
+3)DATA QUERY LANGUAGE(DQL)
+4)DATA CONTROL LANGUAGE(DCL)
+5)TRANSACTION CONTROL LANGUAGE(TCL)
+
+1)DATA DEFINITION LANGUAGE (DDL)
+	--> CREATE
+
+		It is used to create a table 
+			Syntax:CREATE TABLE table_name(COLUMN_NAME DATA_TYPE SIZE............);
+	@Data Types:
+		-->NUMERIC
+		      >>INT
+		
+			>>DECIMAL(M,D)
+		-->STRING
+			>> CHAR()
+				It is used when the information has a fixed digit
+					Examples :Gender,etc
+                         >>VARCHAR()
+                                It is used when the information has a fixed digit
+					Examples :Name.., etc

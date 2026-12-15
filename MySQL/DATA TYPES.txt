@@ -1,0 +1,25 @@
+DATA TYPES
+-------------------------------
+Data type is used to determine what type of data it is.
+
+data type defines
+-------------------------
+what kind of value is stored
+how memory is allocated
+whether the value is modified or not
+how python is internally manages the data
+
+DATA TYPES 
+1) NUMERIC:
+   >> INT--------------------0,1,2,3,4,-1,-2,-3.......
+   >>FLOAT------------------00.00
+   >>COMPLEX---------------a+bi
+2)SEQUENCE:
+   >>STRING
+   >>LIST----------[]
+   >>TUPLE--------------()
+3)SET------------------{}
+4)DICT-------------------{KEY : VALUE}pairs 
+5)BOOLEAN
+     Either 0 or 1 
+6)None
