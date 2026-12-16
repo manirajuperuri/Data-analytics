@@ -1,0 +1,39 @@
+Query optimization:
+==================
+
+What is query optimization?
+--------------------------------
+
+query optimization is a process of improving SQL queries so that the data base executes faster, consume fewer resources and retrieves data efficiently.
+
+In simple:
+--------------------------------------
+
+Query optimization means writing and executing SQL Queries in efficient way to reduce execution time and improve database performance
+
+
+Indexes:
+===============
+What is an index?
+--------------------------
+An index in MySQL is a database object that helps retrieve records from a table faster without scanning every row in a table.
+
+
+Types of indexes:
+-----------------------------
+Primary Key Index:
+-----------------------
+Automatically created when we define a PRIMARY KEY. It uniquely identifies each row and does not allow NULL values
+Unique Index:
+----------------
+Does not allow duplicate indexed values. Null handling depends in the column definition and storage engine
+Normal(Non-Unique) Index:
+--------------------------------
+Allows duplicate values and helps speed up search
+Composite Index:
+------------------------------
+An index created on 2 or more columns 
+
+Full Text Index:
+---------------------------
+used for searching words and text in large text based columns.
